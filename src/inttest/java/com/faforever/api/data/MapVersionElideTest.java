@@ -63,7 +63,7 @@ public class MapVersionElideTest extends AbstractIntegrationTest {
     mockMvc.perform(get("/data/mapVersion")
       .with(getOAuthTokenWithActiveUser(NO_SCOPE, NO_AUTHORITIES)))
       .andExpect(status().isOk())
-      .andExpect(jsonPath("$.data", hasSize(1)));
+      .andExpect(jsonPath("$.data", hasSize(2)));
   }
 
   @Test
