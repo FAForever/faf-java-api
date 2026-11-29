@@ -43,6 +43,7 @@ public class GroupPermission extends AbstractEntity<GroupPermission> implements 
   public static final String ROLE_ADMIN_ACCOUNT_NOTE = "ADMIN_ACCOUNT_NOTE";
   public static final String ROLE_ADMIN_ACCOUNT_NAME_CHANGE = "ADMIN_ACCOUNT_NAME_CHANGE";
   public static final String ROLE_ADMIN_MODERATION_REPORT = "ADMIN_MODERATION_REPORT";
+  public static final String ROLE_ADMIN_REVIEW = "ADMIN_REVIEW";
   public static final String ROLE_ADMIN_ACCOUNT_BAN = "ADMIN_ACCOUNT_BAN";
   public static final String ROLE_ADMIN_CLAN = "ADMIN_CLAN";
   public static final String ROLE_WRITE_COOP_MISSION = "WRITE_COOP_MISSION";
