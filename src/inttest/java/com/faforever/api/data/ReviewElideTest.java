@@ -16,10 +16,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Sql(executionPhase = ExecutionPhase.BEFORE_TEST_METHOD, scripts = "classpath:sql/prepModData.sql")
 @Sql(executionPhase = ExecutionPhase.BEFORE_TEST_METHOD, scripts = "classpath:sql/prepMapVersion.sql")
 @Sql(executionPhase = ExecutionPhase.BEFORE_TEST_METHOD, scripts = "classpath:sql/prepGameData.sql")
-@Sql(executionPhase = ExecutionPhase.BEFORE_TEST_METHOD, statements = {
-  "INSERT INTO mod_version_review (id, mod_version_id, user_id, score, text) VALUES (1, 1, 1, 5, 'Great mod')",
-  "INSERT INTO map_version_review (id, map_version_id, user_id, score, text) VALUES (1, 1, 1, 5, 'Great map')"
-})
 public class ReviewElideTest extends AbstractIntegrationTest {
 
   // The review with id 1 of each type is owned by user 1, the caller of the admin tests is user 5.
