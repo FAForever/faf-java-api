@@ -44,6 +44,7 @@ public class WebSecurityConfig {
         "/swagger-ui/**",
         "/swagger-resources/**",
         "/v3/api-docs/**",
+        "/elide/docs",
         "/"
       ).permitAll();
       // Webapp folder
