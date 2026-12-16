@@ -3,7 +3,12 @@ on: [ push, pull_request ]
 jobs:
   test:
     runs-on: ubuntu-latest
-    container: eclipse-temurin:25-jdk
+    container:
+      image: eclipse-temurin:25-jdk
+      # Authenticated pulls avoid Docker Hub's anonymous rate limit
+      credentials:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
     steps:
       - name: Get the version
         id: get_version
