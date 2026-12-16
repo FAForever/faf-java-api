@@ -52,6 +52,11 @@ public class Player extends Login {
     phase = LifeCycleHookBinding.TransactionPhase.POSTCOMMIT,
     hook = PlayerAvatarUpdateHook.class
   )
+  @LifeCycleHookBinding(
+    operation = LifeCycleHookBinding.Operation.DELETE,
+    phase = LifeCycleHookBinding.TransactionPhase.POSTCOMMIT,
+    hook = PlayerAvatarUpdateHook.class
+  )
   @Audit(action = Action.UPDATE, logStatement = "Avatar ''{0}'' has been selected on player ''{1}''", logExpressions = {"${player.currentAvatar.id}", "${player.id}"})
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "avatar_id")
