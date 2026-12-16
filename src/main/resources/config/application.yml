@@ -19,6 +19,7 @@ faf-api:
     schema-version: ${DATABASE_SCHEMA_VERSION:150}
   deployment:
     forged-alliance-exe-path: ${FORGED_ALLIANCE_EXE_PATH:/content/legacy-featured-mod-files/updates_faf_files/ForgedAlliance.exe}
+    patch-forged-alliance-exe-version: ${PATCH_FORGED_ALLIANCE_EXE_VERSION:true}
     repositories-directory: ${REPOSITORIES_DIRECTORY:/repositories}
     featured-mods-target-directory: ${FEATURED_MODS_TARGET_DIRECTORY:/content/legacy-featured-mod-files}
     testing-exe-upload-key: ${TESTING_EXE_UPLOAD_KEY}

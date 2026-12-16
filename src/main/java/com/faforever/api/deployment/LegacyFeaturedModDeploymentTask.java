@@ -143,8 +143,9 @@ public class LegacyFeaturedModDeploymentTask implements Runnable {
   }
 
   /**
-   * Creates a ForgedAlliance.exe which contains the specified version number, if the file is specified for the current
-   * featured mod.
+   * Creates a ForgedAlliance.exe for the specified version, if the file is specified for the current featured mod. The
+   * version number is patched into the executable unless disabled via
+   * {@link Deployment#isPatchForgedAllianceExeVersion()}.
    */
   @SneakyThrows
   private Optional<StagedFile> createPatchedExe(short version, Map<String, Short> fileIds, Path targetFolder) {
@@ -161,7 +162,11 @@ public class LegacyFeaturedModDeploymentTask implements Runnable {
     createDirectories(tmpFile.getParent(), FilePermissionUtil.directoryPermissionFileAttributes());
     Files.copy(Paths.get(apiProperties.getDeployment().getForgedAllianceExePath()), tmpFile, StandardCopyOption.REPLACE_EXISTING);
 
-    ForgedAllianceExePatcher.patchVersion(tmpFile, version);
+    if (apiProperties.getDeployment().isPatchForgedAllianceExeVersion()) {
+      ForgedAllianceExePatcher.patchVersion(tmpFile, version);
+    } else {
+      log.info("Version patching of '{}' is disabled, deploying it unmodified", clientFileName);
+    }
 
     return Optional.of(new StagedFile(fileId, tmpFile, targetFile, clientFileName));
   }

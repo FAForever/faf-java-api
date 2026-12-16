@@ -270,6 +270,45 @@ public class LegacyFeaturedModDeploymentTaskTest {
   }
 
   @Test
+  public void testRunWithExeVersionPatchingDisabled() throws Exception {
+    instance.setFeaturedMod(new FeaturedMod()
+      .setGitBranch("branch")
+      .setFileExtension("nx3")
+      .setTechnicalName("faf")
+      .setAllowOverride(true)
+      .setGitUrl("git@example.com/FAForever/faf"));
+
+    Mockito.doAnswer(invocation -> {
+      Path repoFolder = invocation.getArgument(0);
+      Files.createDirectories(repoFolder);
+      Files.copy(
+        LegacyFeaturedModDeploymentTaskTest.class.getResourceAsStream("/featured_mod/mod_info.lua"),
+        repoFolder.resolve("mod_info.lua")
+      );
+      return null;
+    }).when(gitWrapper).checkoutRef(any(), any());
+
+    when(featuredModService.getFeaturedMods()).thenReturn(List.of(
+      new FeaturedMod().setTechnicalName("faf")
+    ));
+    when(featuredModService.getFileIds("faf")).thenReturn(Map.of(
+      "ForgedAlliance.exe", (short) 1
+    ));
+
+    Path dummyExe = repositoriesFolder.resolve("TemplateForgedAlliance.exe");
+    createDummyExe(dummyExe);
+    properties.getDeployment().setForgedAllianceExePath(dummyExe.toAbsolutePath().toString());
+    properties.getDeployment().setPatchForgedAllianceExeVersion(false);
+
+    instance.run();
+
+    Path deployedExe = targetFolder.resolve("updates_faf_files/ForgedAlliance.1337.exe");
+    assertThat(Files.exists(deployedExe), is(true));
+    assertThat(Files.mismatch(dummyExe, deployedExe), is(-1L));
+    verify(featuredModService).save(eq("faf"), eq((short) 1337), any());
+  }
+
+  @Test
   public void testInvokeDeploymentWebhookSkipped() {
     instance.invokeDeploymentWebhook(new FeaturedMod());
     verifyNoMoreInteractions(restTemplate);
