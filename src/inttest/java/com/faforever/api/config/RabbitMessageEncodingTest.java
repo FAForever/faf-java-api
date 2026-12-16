@@ -88,7 +88,7 @@ public class RabbitMessageEncodingTest extends AbstractIntegrationTest {
     player.setId(42);
     player.setCurrentAvatar(null);
 
-    playerAvatarUpdateHook.execute(Operation.UPDATE, TransactionPhase.POSTCOMMIT, player, null, Optional.empty());
+    playerAvatarUpdateHook.execute(Operation.DELETE, TransactionPhase.POSTCOMMIT, player, null, Optional.empty());
 
     Message message = rabbitTemplate.receive(TEST_QUEUE, 5000);
 
