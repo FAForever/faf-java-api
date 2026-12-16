@@ -184,6 +184,11 @@ public class FafApiProperties {
     private String repositoriesDirectory;
     private String filesDirectoryFormat = "updates_%s_files";
     private String forgedAllianceExePath;
+    /**
+     * Whether the version number should be patched into the deployed ForgedAlliance.exe. Can be disabled for executables
+     * that don't support (or need) version patching, e.g. the reverse-engineered binary.
+     */
+    private boolean patchForgedAllianceExeVersion = true;
     private String testingExeUploadKey;
     private String allowedExeExtension = "exe";
     private String forgedAllianceBetaExePath;
