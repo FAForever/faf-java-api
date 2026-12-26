@@ -71,6 +71,7 @@ faf-api:
   recaptcha:
     enabled: ${RECAPTCHA_ENABLED:false}
     secret: ${RECAPTCHA_SECRET}
+  regions: ${FAF_REGIONS:}
   registration:
     activation-url-format: ${ACTIVATION_URL_FORMAT:https://www.${FAF_DOMAIN}/account/activate?username=%s&token=%s}
     subject: ${REGISTRATION_EMAIL_SUBJECT:FAF user registration}

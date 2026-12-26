@@ -1,6 +1,7 @@
 package com.faforever.api.data.listeners;
 
 import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.RegionalUrls;
 import com.faforever.api.data.domain.Tutorial;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,7 @@ public class TutorialEnricherTest {
     fafApiProperties.getTutorial().setThumbnailUrlFormat("http://example.com/%s");
 
     instance = new TutorialEnricherListener();
-    instance.init(fafApiProperties, messageSourceAccessor);
+    instance.init(fafApiProperties, new RegionalUrls(fafApiProperties), messageSourceAccessor);
   }
 
   @Test

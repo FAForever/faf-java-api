@@ -1,6 +1,7 @@
 package com.faforever.api.game;
 
 import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.RegionalUrls;
 import com.faforever.api.config.FafApiProperties.Replay;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,7 @@ class GameServiceTest {
 
   @BeforeEach
   void setUp() {
-    instance = new GameService(properties);
+    instance = new GameService(properties, new RegionalUrls(properties));
   }
 
   @Test

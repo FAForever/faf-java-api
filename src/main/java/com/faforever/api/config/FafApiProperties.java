@@ -8,6 +8,7 @@ import org.springframework.util.unit.DataSize;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.List;
 import java.util.Set;
 
 @Data
@@ -18,6 +19,10 @@ public class FafApiProperties {
    */
   private String version;
   private boolean allowAnonymous;
+  /**
+   * The regions FAF is reachable in besides its main domain. For instance {@code ru} for {@code api.ru.faforever.com}.
+   */
+  private List<String> regions = List.of();
   private Jwt jwt = new Jwt();
   private OAuth2 oAuth2 = new OAuth2();
   private Async async = new Async();

@@ -2,6 +2,7 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.clan.ClanFactory;
 import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.RegionalUrls;
 import com.faforever.api.data.domain.Clan;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,7 +18,7 @@ public class ClanEnricherListenerTest {
     instance = new ClanEnricherListener();
 
     FafApiProperties fafApiProperties = new FafApiProperties();
-    instance.init(fafApiProperties);
+    instance.init(fafApiProperties, new RegionalUrls(fafApiProperties));
 
     fafApiProperties.getClan().setWebsiteUrlFormat("http://example.com/%s");
   }

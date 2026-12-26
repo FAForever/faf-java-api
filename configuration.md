@@ -23,6 +23,7 @@
 | EMAIL_FROM_NAME |  |  | `FAForever` |
 | EXE_UPLOAD_BETA_PATH | `/content/legacy-featured-mod-files/updates_fafbeta_files` |  | `build/exe/beta` |
 | EXE_UPLOAD_DEVELOP_PATH | `/content/legacy-featured-mod-files/updates_fafdevelop_files` |  | `build/exe/develop` |
+| FAF_REGIONS |  |  |  |
 | FEATURED_MODS_TARGET_DIRECTORY | `/content/legacy-featured-mod-files` |  | `build/cache/deployment` |
 | FEATURED_MOD_URL_FORMAT | `https://content.${FAF_DOMAIN}/legacy-featured-mod-files/%s/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/updaterNew/%s/%s` |
 | FORGED_ALLIANCE_EXE_PATH | `/content/legacy-featured-mod-files/updates_faf_files/ForgedAlliance.exe` |  |  |
