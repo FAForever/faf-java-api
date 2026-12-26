@@ -1,7 +1,6 @@
 package com.faforever.api.data.listeners;
 
-import com.faforever.api.config.FafApiProperties;
-import com.faforever.api.config.RegionalUrls;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.MapVersion;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -15,23 +14,21 @@ import jakarta.persistence.PostUpdate;
 @Slf4j
 public class MapVersionEnricher {
 
-  private static FafApiProperties apiProperties;
-  private static RegionalUrls regionalUrls;
+  private static FafUrls fafUrls;
   private static EntityCacheEvictor cacheEvictor;
 
   @Inject
-  public void init(FafApiProperties apiProperties, RegionalUrls regionalUrls, EntityCacheEvictor cacheEvictor) {
-    MapVersionEnricher.apiProperties = apiProperties;
-    MapVersionEnricher.regionalUrls = regionalUrls;
+  public void init(FafUrls fafUrls, EntityCacheEvictor cacheEvictor) {
+    MapVersionEnricher.fafUrls = fafUrls;
     MapVersionEnricher.cacheEvictor = cacheEvictor;
   }
 
   @PostLoad
   public void enhance(MapVersion mapVersion) {
     String folderName = mapVersion.getFolderName();
-    mapVersion.setDownloadUrl(regionalUrls.localize(String.format(apiProperties.getMap().getDownloadUrlFormat(), folderName + ".zip")));
-    mapVersion.setThumbnailUrlLarge(regionalUrls.localize(String.format(apiProperties.getMap().getLargePreviewsUrlFormat(), folderName + ".png")));
-    mapVersion.setThumbnailUrlSmall(regionalUrls.localize(String.format(apiProperties.getMap().getSmallPreviewsUrlFormat(), folderName + ".png")));
+    mapVersion.setDownloadUrl(fafUrls.getMapDownloadUrl(folderName + ".zip"));
+    mapVersion.setThumbnailUrlLarge(fafUrls.getLargeMapPreviewUrl(folderName + ".png"));
+    mapVersion.setThumbnailUrlSmall(fafUrls.getSmallMapPreviewUrl(folderName + ".png"));
   }
 
   @PostUpdate

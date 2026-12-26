@@ -20,6 +20,7 @@ import org.springframework.security.authentication.TestingAuthenticationToken;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -41,6 +42,7 @@ import static org.mockito.Mockito.when;
  */
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = RegionalCacheTest.TestConfig.class)
+@WebAppConfiguration
 @ActiveProfiles(ApplicationProfile.PRODUCTION)
 class RegionalCacheTest {
   private static final String MAIN = "api.faforever.com";
@@ -55,7 +57,7 @@ class RegionalCacheTest {
   @Autowired
   private JsonApi jsonApi;
   @Autowired
-  private RegionalUrls regionalUrls;
+  private FafUrls fafUrls;
 
   @AfterEach
   void tearDown() {
@@ -85,7 +87,7 @@ class RegionalCacheTest {
   void featuredModFilesAreCachedPerRegion() {
     when(featuredModFileRepository.getFiles("faf", null)).thenAnswer(invocation -> {
       FeaturedModFile file = new FeaturedModFile();
-      file.setUrl(regionalUrls.localize("https://content.faforever.com/a"));
+      file.setUrl("https://content." + fafUrls.getDomain() + "/a");
       return List.of(file);
     });
 
@@ -96,10 +98,23 @@ class RegionalCacheTest {
     verify(featuredModFileRepository, times(2)).getFiles("faf", null);
   }
 
+  /**
+   * Deployments load the files in the background.
+   */
+  @Test
+  void featuredModFilesOutsideOfRequestsAreOnTheMainDomain() {
+    RequestContextHolder.resetRequestAttributes();
+
+    featuredModService.getFiles("fafbeta", null);
+
+    assertThat(fafUrls.getDomain(), is("faforever.com"));
+    verify(featuredModFileRepository).getFiles("fafbeta", null);
+  }
+
   @Test
   void entitiesAreCachedPerRegion() {
     when(jsonApi.get(any(), any(), any())).thenAnswer(invocation ->
-      ElideResponse.status(200).body(regionalUrls.localize("https://content.faforever.com/a")));
+      ElideResponse.status(200).body("https://content." + fafUrls.getDomain() + "/a"));
 
     for (int i = 0; i < 2; i++) {
       assertThat(getEntities(REGIONAL), is("https://content.ru.faforever.com/a"));
@@ -109,13 +124,14 @@ class RegionalCacheTest {
   }
 
   @Configuration
-  @Import({CacheConfig.class, FeaturedModService.class, DataController.class})
+  @Import({CacheConfig.class, FafUrls.class, FeaturedModService.class, DataController.class})
   static class TestConfig {
     @Bean
-    RegionalUrls regionalUrls() {
+    FafApiProperties fafApiProperties() {
       FafApiProperties properties = new FafApiProperties();
+      properties.setDomain("faforever.com");
       properties.setRegions(List.of("ru"));
-      return new RegionalUrls(properties);
+      return properties;
     }
 
     @Bean

@@ -2,7 +2,7 @@ package com.faforever.api.featuredmods;
 
 import com.faforever.api.cloudflare.CloudflareService;
 import com.faforever.api.config.FafApiProperties;
-import com.faforever.api.config.RegionalUrls;
+import com.faforever.api.config.FafUrls;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -14,20 +14,19 @@ public class FeaturedModFileEnricher {
 
   private FafApiProperties fafApiProperties;
   private CloudflareService cloudflareService;
-  private RegionalUrls regionalUrls;
+  private FafUrls fafUrls;
 
   @Inject
-  public void init(FafApiProperties fafApiProperties, CloudflareService cloudflareService, RegionalUrls regionalUrls) {
+  public void init(FafApiProperties fafApiProperties, CloudflareService cloudflareService, FafUrls fafUrls) {
     this.fafApiProperties = fafApiProperties;
     this.cloudflareService = cloudflareService;
-    this.regionalUrls = regionalUrls;
+    this.fafUrls = fafUrls;
   }
 
   @PostLoad
   public void enhance(FeaturedModFile featuredModFile) {
     String folder = featuredModFile.getFolderName();
-    String urlFormat = fafApiProperties.getFeaturedMod().getFileUrlFormat();
-    String urlString = regionalUrls.localize(urlFormat.formatted(folder, featuredModFile.getOriginalFileName()));
+    String urlString = fafUrls.getFeaturedModFileUrl(folder, featuredModFile.getOriginalFileName());
 
     String hmacToken = cloudflareService.generateCloudFlareHmacToken(urlString);
     String hmacParam = fafApiProperties.getCloudflare().getHmacParam();

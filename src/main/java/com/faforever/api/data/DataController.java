@@ -1,6 +1,6 @@
 package com.faforever.api.data;
 
-import com.faforever.api.config.RegionalUrls;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.util.ElidePageSizeUtil;
 import com.faforever.api.security.ElideUser;
 import com.yahoo.elide.ElideResponse;
@@ -217,7 +217,7 @@ public class DataController {
   static class GetCacheKeyGenerator implements KeyGenerator {
     static final String NAME = "elideGetCacheKeyGenerator";
 
-    private final RegionalUrls regionalUrls;
+    private final FafUrls fafUrls;
 
     @Override
     public Object generate(Object target, Method method, Object... params) {
@@ -225,7 +225,7 @@ public class DataController {
       Map<String, String> allRequestParams = (Map<String, String>) params[0];
       final HttpServletRequest request = (HttpServletRequest) params[1];
 
-      return regionalUrls.getRequestDomain() + method.getName() + getJsonApiPath(request) + allRequestParams;
+      return fafUrls.getDomain() + " " + method.getName() + getJsonApiPath(request) + allRequestParams;
     }
   }
 }

@@ -1,7 +1,6 @@
 package com.faforever.api.data.listeners;
 
-import com.faforever.api.config.FafApiProperties;
-import com.faforever.api.config.RegionalUrls;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.Tutorial;
 import com.google.common.base.Strings;
 import org.springframework.context.support.MessageSourceAccessor;
@@ -12,21 +11,19 @@ import jakarta.persistence.PostLoad;
 
 @Component
 public class TutorialEnricherListener {
-  private static FafApiProperties fafApiProperties;
-  private static RegionalUrls regionalUrls;
+  private static FafUrls fafUrls;
   private static MessageSourceAccessor messageSourceAccessor;
 
   @Inject
-  public void init(FafApiProperties fafApiProperties, RegionalUrls regionalUrls, MessageSourceAccessor messageSourceAccessor) {
-    TutorialEnricherListener.fafApiProperties = fafApiProperties;
-    TutorialEnricherListener.regionalUrls = regionalUrls;
+  public void init(FafUrls fafUrls, MessageSourceAccessor messageSourceAccessor) {
+    TutorialEnricherListener.fafUrls = fafUrls;
     TutorialEnricherListener.messageSourceAccessor = messageSourceAccessor;
   }
 
   @PostLoad
   public void enrich(Tutorial tutorial) {
     if (!Strings.isNullOrEmpty(tutorial.getImage())) {
-      tutorial.setImageUrl(regionalUrls.localize(String.format(fafApiProperties.getTutorial().getThumbnailUrlFormat(), tutorial.getImage())));
+      tutorial.setImageUrl(fafUrls.getTutorialThumbnailUrl(tutorial.getImage()));
     }
     tutorial.setTitle(messageSourceAccessor.getMessage(tutorial.getTitleKey()));
     if (!Strings.isNullOrEmpty(tutorial.getDescriptionKey())) {
