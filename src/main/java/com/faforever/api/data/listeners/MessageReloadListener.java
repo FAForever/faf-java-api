@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronizationAdapter;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.PostRemove;
 import jakarta.persistence.PostUpdate;
@@ -15,7 +14,6 @@ import jakarta.persistence.PostUpdate;
 public class MessageReloadListener {
   private static RepositoryMessageSource repositoryMessageSource;
 
-  @Inject
   public void init(RepositoryMessageSource repositoryMessageSource) {
     MessageReloadListener.repositoryMessageSource = repositoryMessageSource;
   }
