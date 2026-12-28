@@ -35,6 +35,8 @@ spring:
           jwk-set-uri: http://localhost
 
 faf-api:
+  domain: "localhost"
+  regions: "ru"
   jwt:
     secret-key-path: test-pki-private.key
     public-key-path: test-pki-public.key
@@ -44,10 +46,10 @@ faf-api:
     directory-preview-path-large: "build/cache/map_previews/large"
     small-previews-url-format: "http://localhost/faf/vault/map_previews/small/%s"
     large-previews-url-format: "http://localhost/faf/vault/map_previews/large/%s"
-    download-url-format: "http://localhost/faf/vault/maps/%s"
+    download-url-format: "http://{domain}/faf/vault/maps/%s"
     default-license-id: 1
   avatar:
-    download-url-format: "http://localhost/faf/avatars/%s"
+    download-url-format: "http://{domain}/faf/avatars/%s"
     target-directory: "build/cache/avatars"
     allowed-extensions: "png"
     max-size-bytes: 4096
@@ -57,17 +59,17 @@ faf-api:
     hmac-secret: "banana"
     hmac-param: "verify"
   clan:
-    website-url-format: "http://example.com/%s"
+    website-url-format: "http://{domain}/clan/%s"
   tutorial:
-    thumbnail-url-format: "http://test.com/faf/tutorials/%s/xyz"
+    thumbnail-url-format: "http://{domain}/faf/tutorials/%s/xyz"
   user:
     minimum-days-between-username-change: 30
   mail:
     from-email-name: "integration-test@faforever.com"
     from-email-address: "integration-test@faforever.com"
   mod:
-    download-url-format: "http://localhost/mod/download-url/%s"
-    preview-url-format: "http://localhost/mod/preview-url/%s"
+    download-url-format: "http://{domain}/mod/download-url/%s"
+    preview-url-format: "http://{domain}/mod/preview-url/%s"
     default-license-id: 1
   password-reset:
     password-reset-url-format: "http://localhost:8010/users/claimPasswordResetToken/%s"
@@ -84,7 +86,7 @@ faf-api:
     link-to-steam-redirect-url-format: "http://localhost:8010/users/linkToSteam?token=%s"
     steam-password-reset-redirect-url-format: "http://localhost:8010/users/passwordReset?token=%s"
   replay:
-    download-url-format: "http://localhost/replays/%s"
+    download-url-format: "http://{domain}/replays/%s"
   deployment:
     featured-mods-target-directory: "build/cache/mods"
     repositories-directory: ""
@@ -93,7 +95,7 @@ faf-api:
     forged-alliance-beta-exe-path: build/exe/beta
     forged-alliance-develop-exe-path: build/exe/develop
   featured-mod:
-    file-url-format: "file://%s/%s"
+    file-url-format: "http://{domain}/files/%s/%s"
   recaptcha:
     enabled: false
   s3:

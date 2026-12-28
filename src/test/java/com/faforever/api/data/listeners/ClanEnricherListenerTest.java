@@ -1,13 +1,15 @@
 package com.faforever.api.data.listeners;
 
 import com.faforever.api.clan.ClanFactory;
-import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.Clan;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class ClanEnricherListenerTest {
   private ClanEnricherListener instance;
@@ -16,10 +18,9 @@ public class ClanEnricherListenerTest {
   void setUp() throws Exception {
     instance = new ClanEnricherListener();
 
-    FafApiProperties fafApiProperties = new FafApiProperties();
-    instance.init(fafApiProperties);
-
-    fafApiProperties.getClan().setWebsiteUrlFormat("http://example.com/%s");
+    FafUrls fafUrls = mock(FafUrls.class);
+    when(fafUrls.getClanWebsiteUrl(54)).thenReturn("http://example.com/54");
+    instance.init(fafUrls);
   }
 
   @Test

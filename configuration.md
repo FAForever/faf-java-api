@@ -5,14 +5,14 @@
 | API_PORT | `8010` |  |  |
 | API_PROFILE | `local` |  |  |
 | AVATAR_ALLOWED_FILE_EXTENSIONS | `png` |  | `png` |
-| AVATAR_DOWNLOAD_URL_FORMAT | `https://content.${FAF_DOMAIN}/faf/avatars/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/avatars/%s` |
+| AVATAR_DOWNLOAD_URL_FORMAT | `https://content.{domain}/faf/avatars/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/avatars/%s` |
 | AVATAR_IMAGE_HEIGHT | `20` |  |  |
 | AVATAR_IMAGE_WIDTH | `40` |  |  |
 | AVATAR_MAX_SIZE_BYTES | `4096` |  |  |
 | AVATAR_TARGET_DIRECTORY | `/content/avatars` |  | `build/cache/avatars` |
 | CHALLONGE_KEY |  |  |  |
 | CLAN_INVITE_LINK_EXPIRE_DURATION_MINUTES | `604800` |  |  |
-| CLAN_WEBSITE_URL_FORMAT | `https://clans.${FAF_DOMAIN}/clan/%s` | `FAF_DOMAIN` | `http://clans.test.faforever.com/clan/%s` |
+| CLAN_WEBSITE_URL_FORMAT | `https://clans.{domain}/clan/%s` | `FAF_DOMAIN` | `http://clans.test.faforever.com/clan/%s` |
 | CONTEXT_PATH | `/` |  |  |
 | DATABASE_ADDRESS |  |  | `127.0.0.1` |
 | DATABASE_NAME |  |  | `faf` |
@@ -23,8 +23,10 @@
 | EMAIL_FROM_NAME |  |  | `FAForever` |
 | EXE_UPLOAD_BETA_PATH | `/content/legacy-featured-mod-files/updates_fafbeta_files` |  | `build/exe/beta` |
 | EXE_UPLOAD_DEVELOP_PATH | `/content/legacy-featured-mod-files/updates_fafdevelop_files` |  | `build/exe/develop` |
+| FAF_DOMAIN |  |  | `faforever.com` |
+| FAF_REGIONS |  |  |  |
 | FEATURED_MODS_TARGET_DIRECTORY | `/content/legacy-featured-mod-files` |  | `build/cache/deployment` |
-| FEATURED_MOD_URL_FORMAT | `https://content.${FAF_DOMAIN}/legacy-featured-mod-files/%s/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/updaterNew/%s/%s` |
+| FEATURED_MOD_URL_FORMAT | `https://content.{domain}/legacy-featured-mod-files/%s/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/updaterNew/%s/%s` |
 | FORGED_ALLIANCE_EXE_PATH | `/content/legacy-featured-mod-files/updates_faf_files/ForgedAlliance.exe` |  |  |
 | GITHUB_ACCESS_TOKEN | `false` |  |  |
 | GITHUB_DEPLOYMENT_ENVIRONMENT | `production` |  | `development` |
@@ -49,14 +51,14 @@
 | MAIL_USERNAME | `false` |  |  |
 | MANAGEMENT_ADDRESS |  |  |  |
 | MANAGEMENT_PORT | `8011` |  |  |
-| MAP_DOWNLOAD_URL_FORMAT | `https://content.${FAF_DOMAIN}/maps/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/maps/%s` |
-| MAP_LARGE_PREVIEWS_URL_FORMAT | `https://content.${FAF_DOMAIN}/maps/previews/large/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/maps/previews/large/%s` |
+| MAP_DOWNLOAD_URL_FORMAT | `https://content.{domain}/maps/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/maps/%s` |
+| MAP_LARGE_PREVIEWS_URL_FORMAT | `https://content.{domain}/maps/previews/large/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/maps/previews/large/%s` |
 | MAP_PREVIEW_PATH_LARGE | `/content/maps/previews/large` |  | `build/cache/map_previews/large` |
 | MAP_PREVIEW_PATH_SMALL | `/content/maps/previews/small` |  | `build/cache/map_previews/small` |
-| MAP_SMALL_PREVIEWS_URL_FORMAT | `https://content.${FAF_DOMAIN}/maps/previews/small/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/maps/previews/small/%s` |
+| MAP_SMALL_PREVIEWS_URL_FORMAT | `https://content.{domain}/maps/previews/small/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/maps/previews/small/%s` |
 | MAP_UPLOAD_PATH | `/content/maps` |  | `build/cache/map/maps` |
-| MOD_DOWNLOAD_URL_FORMAT | `https://content.${FAF_DOMAIN}/mods/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/vault/mods/%s` |
-| MOD_PREVIEW_URL_FORMAT | `https://content.${FAF_DOMAIN}/mods/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/vault/mods/%s` |
+| MOD_DOWNLOAD_URL_FORMAT | `https://content.{domain}/mods/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/vault/mods/%s` |
+| MOD_PREVIEW_URL_FORMAT | `https://content.{domain}/mods/thumbs/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/vault/mods/%s` |
 | NODEBB_ADMIN_USERID | `1` |  |  |
 | NODEBB_BASE_URL | `false` |  |  |
 | NODEBB_MASTER_TOKEN | `false` |  |  |
@@ -71,11 +73,13 @@
 | RECAPTCHA_SECRET |  |  |  |
 | REGISTRATION_EMAIL_BODY | `"Registration email body for user {0} with activation link {1}"` |  | `"Registration email body for user {0} with activation link {1}"` |
 | REGISTRATION_EMAIL_SUBJECT | `FAF user registration` |  | `FAF user registration` |
-| REPLAY_DOWNLOAD_URL_FORMAT | `https://replays.${FAF_DOMAIN}/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/replays/%s` |
+| REPLAY_DOWNLOAD_URL_FORMAT | `https://replay.{domain}/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/replays/%s` |
 | REPOSITORIES_DIRECTORY | `/repositories` |  | `build/cache/repos` |
 | STEAM_API_KEY |  |  | `banana` |
 | STEAM_LINK_REDIRECT_URL_FORMAT | `https://api.${FAF_DOMAIN}/users/linkToSteam?token=%s` | `FAF_DOMAIN` | `http://localhost:8010/users/linkToSteam?token=%s` |
 | STEAM_PASSWORD_RESET_REDIRECT_URL_FORMAT | `https://api.${FAF_DOMAIN}/users/requestPasswordResetViaSteam` | `FAF_DOMAIN` | `http://localhost:8010/users/requestPasswordResetViaSteam` |
 | STEAM_REALM | `https://api.${FAF_DOMAIN}` | `FAF_DOMAIN` | `http://localhost` |
 | TESTING_EXE_UPLOAD_KEY |  |  | `banana` |
-| TUTORIAL_THUMBNAIL_URL_FORMAT | `https://content.${FAF_DOMAIN}/faf/tutorials/thumbs/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/tutorials/thumbs/%s` |
+| TUTORIAL_THUMBNAIL_URL_FORMAT | `https://content.{domain}/faf/tutorials/thumbs/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/tutorials/thumbs/%s` |
+
+`{domain}` stands for `FAF_DOMAIN`, or for the regional domain if the request came in on one. With `FAF_REGIONS=ru`, a request to `api.ru.faforever.com` gets URLs on `ru.faforever.com`.

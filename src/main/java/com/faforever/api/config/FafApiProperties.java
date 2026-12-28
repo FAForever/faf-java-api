@@ -8,6 +8,7 @@ import org.springframework.util.unit.DataSize;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.List;
 import java.util.Set;
 
 @Data
@@ -18,6 +19,15 @@ public class FafApiProperties {
    */
   private String version;
   private boolean allowAnonymous;
+  /**
+   * The main domain, for instance {@code faforever.com}. It replaces {@code {domain}} in the URL formats below, unless
+   * the request came in on a regional domain, see {@link FafUrls}.
+   */
+  private String domain;
+  /**
+   * The regions FAF is reachable in besides its main domain. For instance {@code ru} for {@code api.ru.faforever.com}.
+   */
+  private List<String> regions = List.of();
   private Jwt jwt = new Jwt();
   private OAuth2 oAuth2 = new OAuth2();
   private Async async = new Async();
@@ -71,15 +81,15 @@ public class FafApiProperties {
   @Data
   public static class Map {
     /**
-     * For instance {@code http://content.faforever.com/faf/vault/map_previews/small/%s}
+     * For instance {@code https://content.{domain}/maps/previews/small/%s}
      */
     private String smallPreviewsUrlFormat;
     /**
-     * For instance {@code http://content.faforever.com/faf/vault/map_previews/large/%s}
+     * For instance {@code https://content.{domain}/maps/previews/large/%s}
      */
     private String largePreviewsUrlFormat;
     /**
-     * For instance {@code http://content.faforever.com/faf/vault/maps/%s}
+     * For instance {@code https://content.{domain}/maps/%s}
      */
     private String downloadUrlFormat;
     /**

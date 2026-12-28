@@ -1,6 +1,6 @@
 package com.faforever.api.data.listeners;
 
-import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.Avatar;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriUtils;
@@ -12,16 +12,16 @@ import java.nio.charset.StandardCharsets;
 @Component
 public class AvatarEnricherListener {
 
-  private static FafApiProperties fafApiProperties;
+  private static FafUrls fafUrls;
 
   @Inject
-  public void init(FafApiProperties fafApiProperties) {
-    AvatarEnricherListener.fafApiProperties = fafApiProperties;
+  public void init(FafUrls fafUrls) {
+    AvatarEnricherListener.fafUrls = fafUrls;
   }
 
   @PostLoad
   public void enrich(Avatar avatar) {
-    String url = String.format(fafApiProperties.getAvatar().getDownloadUrlFormat(), avatar.getFilename());
+    String url = fafUrls.getAvatarUrl(avatar.getFilename());
     avatar.setUrl(UriUtils.encodePath(url, StandardCharsets.UTF_8));
   }
 

@@ -26,7 +26,7 @@ public class FeaturedModService {
     return legacyFeaturedModFileRepository.getFile(modName, version, fileName);
   }
 
-  @Cacheable(FEATURED_MOD_FILES_CACHE_NAME)
+  @Cacheable(cacheNames = FEATURED_MOD_FILES_CACHE_NAME, key = "{#modName, #version, @fafUrls.domain}")
   public List<FeaturedModFile> getFiles(String modName, @Nullable Integer version) {
     return legacyFeaturedModFileRepository.getFiles(modName, version);
   }

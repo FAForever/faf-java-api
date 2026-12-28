@@ -1,6 +1,6 @@
 package com.faforever.api.game;
 
-import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.FafUrls;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
@@ -8,7 +8,7 @@ import org.springframework.util.Assert;
 @Service
 @RequiredArgsConstructor
 public class GameService {
-  private final FafApiProperties properties;
+  private final FafUrls fafUrls;
 
   public String getReplayDownloadUrl(int replayId) {
     Assert.state(replayId > 0, "Replay ID must be positive");
@@ -26,7 +26,7 @@ public class GameService {
     sb.append(replayId);
     sb.append(".fafreplay");
 
-    return String.format(properties.getReplay().getDownloadUrlFormat(), sb.toString());
+    return fafUrls.getReplayDownloadUrl(sb.toString());
   }
 
 }

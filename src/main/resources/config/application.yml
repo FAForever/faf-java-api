@@ -1,17 +1,19 @@
 faf-api:
   version: #faf-api.version#
+  # Replaces {domain} in the URL formats below. Requests on a regional domain get that one instead.
+  domain: ${FAF_DOMAIN}
   avatar:
     max-size-bytes: ${AVATAR_MAX_SIZE_BYTES:4096}
     image-width: ${AVATAR_IMAGE_WIDTH:40}
     image-height: ${AVATAR_IMAGE_HEIGHT:20}
-    download-url-format: ${AVATAR_DOWNLOAD_URL_FORMAT:https://content.${FAF_DOMAIN}/faf/avatars/%s}
+    download-url-format: ${AVATAR_DOWNLOAD_URL_FORMAT:https://content.{domain}/faf/avatars/%s}
     target-directory: ${AVATAR_TARGET_DIRECTORY:/content/avatars}
     allowed-extensions: ${AVATAR_ALLOWED_FILE_EXTENSIONS:png}
   challonge:
     key: ${CHALLONGE_KEY:}
   clan:
     invite-link-expire-duration-minutes: ${CLAN_INVITE_LINK_EXPIRE_DURATION_MINUTES:604800}
-    website-url-format: ${CLAN_WEBSITE_URL_FORMAT:https://clans.${FAF_DOMAIN}/clan/%s}
+    website-url-format: ${CLAN_WEBSITE_URL_FORMAT:https://clans.{domain}/clan/%s}
   cloudflare:
     hmac-secret: ${CLOUDFLARE_HMAC_SECRET}
     hmac-param: ${CLOUDFLARE_HMAC_PARAM:verify}
@@ -26,7 +28,7 @@ faf-api:
     forged-alliance-beta-exe-path: ${EXE_UPLOAD_BETA_PATH:/content/legacy-featured-mod-files/updates_fafbeta_files}
     forged-alliance-develop-exe-path: ${EXE_UPLOAD_DEVELOP_PATH:/content/legacy-featured-mod-files/updates_fafdevelop_files}
   featured-mod:
-    file-url-format: ${FEATURED_MOD_URL_FORMAT:https://content.${FAF_DOMAIN}/legacy-featured-mod-files/%s/%s}
+    file-url-format: ${FEATURED_MOD_URL_FORMAT:https://content.{domain}/legacy-featured-mod-files/%s/%s}
   git-hub:
     access-token: ${GITHUB_ACCESS_TOKEN:false}
     webhook-secret: ${GITHUB_WEBHOOK_SECRET:false}
@@ -45,14 +47,14 @@ faf-api:
     target-directory: ${MAP_UPLOAD_PATH:/content/maps}
     directory-preview-path-small: ${MAP_PREVIEW_PATH_SMALL:/content/maps/previews/small}
     directory-preview-path-large: ${MAP_PREVIEW_PATH_LARGE:/content/maps/previews/large}
-    small-previews-url-format: ${MAP_SMALL_PREVIEWS_URL_FORMAT:https://content.${FAF_DOMAIN}/maps/previews/small/%s}
-    large-previews-url-format: ${MAP_LARGE_PREVIEWS_URL_FORMAT:https://content.${FAF_DOMAIN}/maps/previews/large/%s}
-    download-url-format: ${MAP_DOWNLOAD_URL_FORMAT:https://content.${FAF_DOMAIN}/maps/%s}
+    small-previews-url-format: ${MAP_SMALL_PREVIEWS_URL_FORMAT:https://content.{domain}/maps/previews/small/%s}
+    large-previews-url-format: ${MAP_LARGE_PREVIEWS_URL_FORMAT:https://content.{domain}/maps/previews/large/%s}
+    download-url-format: ${MAP_DOWNLOAD_URL_FORMAT:https://content.{domain}/maps/%s}
     default-license-id: ${MAP_DEFAULT_LICENSE_ID:1}
   mod:
     target-directory: ${MOD_UPLOAD_PATH:/content/mods}
-    download-url-format: ${MOD_DOWNLOAD_URL_FORMAT:https://content.${FAF_DOMAIN}/mods/%s}
-    preview-url-format: ${MOD_PREVIEW_URL_FORMAT:https://content.${FAF_DOMAIN}/mods/thumbs/%s}
+    download-url-format: ${MOD_DOWNLOAD_URL_FORMAT:https://content.{domain}/mods/%s}
+    preview-url-format: ${MOD_PREVIEW_URL_FORMAT:https://content.{domain}/mods/thumbs/%s}
     thumbnail-target-directory: ${MOD_THUMBNAIL_TARGET_DIRECTORY:/content/mods/thumbs}
     default-license-id: ${MOD_DEFAULT_LICENSE_ID:1}
   nodebb:
@@ -71,6 +73,7 @@ faf-api:
   recaptcha:
     enabled: ${RECAPTCHA_ENABLED:false}
     secret: ${RECAPTCHA_SECRET}
+  regions: ${FAF_REGIONS:}
   registration:
     activation-url-format: ${ACTIVATION_URL_FORMAT:https://www.${FAF_DOMAIN}/account/activate?username=%s&token=%s}
     subject: ${REGISTRATION_EMAIL_SUBJECT:FAF user registration}
@@ -78,14 +81,14 @@ faf-api:
     welcome-subject: ${WELCOME_MAIL_SUBJECT:Welcome to FAF}
     welcome-mail-template-path: ${WELCOME_MAIL_TEMPLATE_PATH:/config/mail/welcome-to-faf.html}
   replay:
-    download-url-format: ${REPLAY_DOWNLOAD_URL_FORMAT:https://replay.${FAF_DOMAIN}/%s}
+    download-url-format: ${REPLAY_DOWNLOAD_URL_FORMAT:https://replay.{domain}/%s}
   steam:
     realm: ${STEAM_REALM:https://api.${FAF_DOMAIN}}
     api-key: ${STEAM_API_KEY}
     link-to-steam-redirect-url-format: ${STEAM_LINK_REDIRECT_URL_FORMAT:https://api.${FAF_DOMAIN}/users/linkToSteam?token=%s}
     steam-password-reset-redirect-url-format: ${STEAM_PASSWORD_RESET_REDIRECT_URL_FORMAT:https://api.${FAF_DOMAIN}/users/requestPasswordResetViaSteam}
   tutorial:
-    thumbnail-url-format: ${TUTORIAL_THUMBNAIL_URL_FORMAT:https://content.${FAF_DOMAIN}/faf/tutorials/thumbs/%s}
+    thumbnail-url-format: ${TUTORIAL_THUMBNAIL_URL_FORMAT:https://content.{domain}/faf/tutorials/thumbs/%s}
   coturn:
     token-lifetime-seconds: ${COTURN_TOKEN_LIFETIME_SECONDS:86400}
   user:

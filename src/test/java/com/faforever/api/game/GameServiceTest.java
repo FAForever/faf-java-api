@@ -1,7 +1,6 @@
 package com.faforever.api.game;
 
-import com.faforever.api.config.FafApiProperties;
-import com.faforever.api.config.FafApiProperties.Replay;
+import com.faforever.api.config.FafUrls;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,21 +12,19 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class GameServiceTest {
   @Mock
-  FafApiProperties properties;
-
-  @Mock
-  Replay replay;
+  private FafUrls fafUrls;
 
   private GameService instance;
 
   @BeforeEach
   void setUp() {
-    instance = new GameService(properties);
+    instance = new GameService(fafUrls);
   }
 
   @Test
@@ -46,8 +43,7 @@ class GameServiceTest {
     "11689995,http://localhost/replays/0/11/68/99/11689995.fafreplay",
   })
   void getReplayDownloadUrl(int replayId, String expectedUrl) {
-    when(properties.getReplay()).thenReturn(replay);
-    when(replay.getDownloadUrlFormat()).thenReturn("http://localhost/replays/%s");
+    when(fafUrls.getReplayDownloadUrl(anyString())).thenAnswer(invocation -> "http://localhost/replays/" + invocation.getArgument(0));
 
     assertThat(instance.getReplayDownloadUrl(replayId), is(expectedUrl));
   }

@@ -1,6 +1,6 @@
 package com.faforever.api.data.listeners;
 
-import com.faforever.api.config.FafApiProperties;
+import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.ModVersion;
 import org.springframework.stereotype.Component;
 
@@ -12,23 +12,17 @@ import static com.faforever.api.mod.ModService.MOD_PATH_PREFIX;
 @Component
 public class ModVersionEnricher {
 
-  private static FafApiProperties apiProperties;
+  private static FafUrls fafUrls;
 
   @Inject
-  public void init(FafApiProperties apiProperties) {
-    ModVersionEnricher.apiProperties = apiProperties;
+  public void init(FafUrls fafUrls) {
+    ModVersionEnricher.fafUrls = fafUrls;
   }
 
   @PostLoad
   public void enhance(ModVersion modVersion) {
     String filename = modVersion.getFilename();
-    modVersion.setThumbnailUrl(String.format(
-        apiProperties.getMod().getPreviewUrlFormat(),
-        filename.replace(MOD_PATH_PREFIX, "").replace(".zip", ".png")
-    ));
-    modVersion.setDownloadUrl(String.format(
-        apiProperties.getMod().getDownloadUrlFormat(),
-        filename.replace(MOD_PATH_PREFIX, "")
-    ));
+    modVersion.setThumbnailUrl(fafUrls.getModPreviewUrl(filename.replace(MOD_PATH_PREFIX, "").replace(".zip", ".png")));
+    modVersion.setDownloadUrl(fafUrls.getModDownloadUrl(filename.replace(MOD_PATH_PREFIX, "")));
   }
 }
