@@ -2,21 +2,17 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.data.domain.Game;
 import com.faforever.api.game.GameService;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 
 @Component
+@RequiredArgsConstructor
 public class GameEnricher {
 
-  private static GameService gameService;
-
-  @Inject
-  public void init(GameService gameService) {
-    GameEnricher.gameService = gameService;
-  }
+  private final GameService gameService;
 
   @PostLoad
   public void enrich(Game game) {

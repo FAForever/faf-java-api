@@ -16,11 +16,9 @@ public class ClanEnricherListenerTest {
 
   @BeforeEach
   void setUp() throws Exception {
-    instance = new ClanEnricherListener();
-
     FafUrls fafUrls = mock(FafUrls.class);
     when(fafUrls.getClanWebsiteUrl(54)).thenReturn("http://example.com/54");
-    instance.init(fafUrls);
+    instance = new ClanEnricherListener(fafUrls);
   }
 
   @Test

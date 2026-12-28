@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.support.MessageSourceAccessor;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -21,12 +22,14 @@ public class TutorialEnricherTest {
   private FafUrls fafUrls;
   @Mock
   private MessageSourceAccessor messageSourceAccessor;
+  @Mock
+  private ObjectProvider<MessageSourceAccessor> messageSourceAccessorProvider;
 
   @BeforeEach
   public void setUp() {
     when(fafUrls.getTutorialThumbnailUrl("abc.png")).thenReturn("http://example.com/abc.png");
-    instance = new TutorialEnricherListener();
-    instance.init(fafUrls, messageSourceAccessor);
+    when(messageSourceAccessorProvider.getObject()).thenReturn(messageSourceAccessor);
+    instance = new TutorialEnricherListener(fafUrls, messageSourceAccessorProvider);
   }
 
   @Test

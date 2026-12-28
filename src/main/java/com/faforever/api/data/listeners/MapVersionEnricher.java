@@ -2,26 +2,21 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.MapVersion;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostRemove;
 import jakarta.persistence.PostUpdate;
 
 @Component
 @Slf4j
+@RequiredArgsConstructor
 public class MapVersionEnricher {
 
-  private static FafUrls fafUrls;
-  private static EntityCacheEvictor cacheEvictor;
-
-  @Inject
-  public void init(FafUrls fafUrls, EntityCacheEvictor cacheEvictor) {
-    MapVersionEnricher.fafUrls = fafUrls;
-    MapVersionEnricher.cacheEvictor = cacheEvictor;
-  }
+  private final FafUrls fafUrls;
+  private final EntityCacheEvictor cacheEvictor;
 
   @PostLoad
   public void enhance(MapVersion mapVersion) {

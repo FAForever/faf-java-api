@@ -3,25 +3,19 @@ package com.faforever.api.featuredmods;
 import com.faforever.api.cloudflare.CloudflareService;
 import com.faforever.api.config.FafApiProperties;
 import com.faforever.api.config.FafUrls;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 
 @Component
+@RequiredArgsConstructor
 public class FeaturedModFileEnricher {
 
-  private FafApiProperties fafApiProperties;
-  private CloudflareService cloudflareService;
-  private FafUrls fafUrls;
-
-  @Inject
-  public void init(FafApiProperties fafApiProperties, CloudflareService cloudflareService, FafUrls fafUrls) {
-    this.fafApiProperties = fafApiProperties;
-    this.cloudflareService = cloudflareService;
-    this.fafUrls = fafUrls;
-  }
+  private final FafApiProperties fafApiProperties;
+  private final CloudflareService cloudflareService;
+  private final FafUrls fafUrls;
 
   @PostLoad
   public void enhance(FeaturedModFile featuredModFile) {

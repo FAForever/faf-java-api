@@ -1,23 +1,19 @@
 package com.faforever.api.data.listeners;
 
 import com.faforever.api.data.domain.Map;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostRemove;
 import jakarta.persistence.PostUpdate;
 
 @Component
 @Slf4j
+@RequiredArgsConstructor
 public class MapChangeListener {
 
-  private static EntityCacheEvictor cacheEvictor;
-
-  @Inject
-  public void init(EntityCacheEvictor cacheEvictor) {
-    MapChangeListener.cacheEvictor = cacheEvictor;
-  }
+  private final EntityCacheEvictor cacheEvictor;
 
   @PostUpdate
   @PostRemove
