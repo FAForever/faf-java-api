@@ -6,7 +6,6 @@ import com.google.common.base.Strings;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 
 @Component
@@ -14,7 +13,6 @@ public class TutorialEnricherListener {
   private static FafUrls fafUrls;
   private static MessageSourceAccessor messageSourceAccessor;
 
-  @Inject
   public void init(FafUrls fafUrls, MessageSourceAccessor messageSourceAccessor) {
     TutorialEnricherListener.fafUrls = fafUrls;
     TutorialEnricherListener.messageSourceAccessor = messageSourceAccessor;
