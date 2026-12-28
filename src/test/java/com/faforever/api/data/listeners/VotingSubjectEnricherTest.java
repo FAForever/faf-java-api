@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.support.MessageSourceAccessor;
 
 import java.time.OffsetDateTime;
@@ -27,12 +28,11 @@ import static org.hamcrest.Matchers.is;
 public class VotingSubjectEnricherTest {
   private VotingSubjectEnricher instance;
   @Mock
-  private MessageSourceAccessor messageSourceAccessor;
+  private ObjectProvider<MessageSourceAccessor> messageSourceAccessor;
 
   @BeforeEach
   public void setUp() {
-    instance = new VotingSubjectEnricher();
-    instance.init(messageSourceAccessor);
+    instance = new VotingSubjectEnricher(messageSourceAccessor);
   }
 
   @Test

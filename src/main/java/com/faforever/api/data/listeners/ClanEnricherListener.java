@@ -2,20 +2,16 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.Clan;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 
 @Component
+@RequiredArgsConstructor
 public class ClanEnricherListener {
 
-  private static FafUrls fafUrls;
-
-  @Inject
-  public void init(FafUrls fafUrls) {
-    ClanEnricherListener.fafUrls = fafUrls;
-  }
+  private final FafUrls fafUrls;
 
   @PostLoad
   public void enrich(Clan clan) {

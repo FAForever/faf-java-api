@@ -2,6 +2,8 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.data.domain.Message;
 import com.faforever.api.i18n.RepositoryMessageSource;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronizationAdapter;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -11,12 +13,9 @@ import jakarta.persistence.PostRemove;
 import jakarta.persistence.PostUpdate;
 
 @Component
+@RequiredArgsConstructor
 public class MessageReloadListener {
-  private static RepositoryMessageSource repositoryMessageSource;
-
-  public void init(RepositoryMessageSource repositoryMessageSource) {
-    MessageReloadListener.repositoryMessageSource = repositoryMessageSource;
-  }
+  private final ObjectProvider<RepositoryMessageSource> repositoryMessageSource;
 
   @PostPersist
   @PostRemove
@@ -24,7 +23,7 @@ public class MessageReloadListener {
   public void reload(Message message) {
     TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronizationAdapter() {
       public void afterCommit() {
-        repositoryMessageSource.afterPropertiesSet();
+        repositoryMessageSource.getObject().afterPropertiesSet();
       }
     });
   }

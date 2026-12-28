@@ -50,6 +50,8 @@ public class FafDatastoreConfig {
       )
       .build();
     //https://github.com/spring-projects/spring-framework/issues/23968
+    // Spring creates the entity listeners while this EntityManagerFactory is still being built. Listeners whose
+    // dependencies lead to a JPA repository must inject them as ObjectProvider, otherwise they form a cycle.
     emf.getJpaPropertyMap().put(AvailableSettings.BEAN_CONTAINER, new SpringBeanContainer(beanFactory));
     return emf;
   }

@@ -2,20 +2,16 @@ package com.faforever.api.data.listeners;
 
 import com.faforever.api.config.FafUrls;
 import com.faforever.api.data.domain.CoopMap;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 
 @Component
+@RequiredArgsConstructor
 public class CoopMapEnricher {
 
-  private static FafUrls fafUrls;
-
-  @Inject
-  public void init(FafUrls fafUrls) {
-    CoopMapEnricher.fafUrls = fafUrls;
-  }
+  private final FafUrls fafUrls;
 
   @PostLoad
   public void enhance(CoopMap coopMap) {

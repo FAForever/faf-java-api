@@ -4,11 +4,11 @@ import com.faforever.api.config.FafApiProperties;
 import com.faforever.api.data.domain.CoturnServer;
 import com.faforever.api.security.FafUserAuthenticationToken;
 import com.faforever.api.security.UserSupplier;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.codec.digest.HmacAlgorithms;
 import org.apache.commons.codec.digest.HmacUtils;
 import org.springframework.stereotype.Component;
 
-import jakarta.inject.Inject;
 import jakarta.persistence.PostLoad;
 import java.net.URI;
 import java.util.Base64;
@@ -16,16 +16,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Component
+@RequiredArgsConstructor
 public class CoturnServerEnricher {
 
-  private FafApiProperties fafApiProperties;
-  private UserSupplier userSupplier;
-
-  @Inject
-  public void init(FafApiProperties fafApiProperties, UserSupplier userSupplier) {
-    this.fafApiProperties = fafApiProperties;
-    this.userSupplier = userSupplier;
-  }
+  private final FafApiProperties fafApiProperties;
+  private final UserSupplier userSupplier;
 
   @PostLoad
   public void enhance(CoturnServer coturnServer) {

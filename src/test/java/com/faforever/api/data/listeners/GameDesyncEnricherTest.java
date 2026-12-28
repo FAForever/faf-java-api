@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
@@ -18,6 +19,8 @@ class GameDesyncEnricherTest {
 
   @Mock
   private DesyncReportService desyncReportService;
+  @Mock
+  private ObjectProvider<DesyncReportService> desyncReportServiceProvider;
 
   @Test
   void enrichSetsReportFileName() {
@@ -30,8 +33,8 @@ class GameDesyncEnricherTest {
     gameDesync.setPlayer(player);
 
     when(desyncReportService.getReportFileName(1234, 42)).thenReturn("1234/42.zip");
-    GameDesyncEnricher enricher = new GameDesyncEnricher();
-    enricher.init(desyncReportService);
+    when(desyncReportServiceProvider.getObject()).thenReturn(desyncReportService);
+    GameDesyncEnricher enricher = new GameDesyncEnricher(desyncReportServiceProvider);
 
     enricher.enrich(gameDesync);
 

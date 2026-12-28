@@ -6,6 +6,8 @@ import com.faforever.api.data.domain.VotingQuestion;
 import com.faforever.api.data.domain.VotingSubject;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.support.MessageSourceAccessor;
 import org.springframework.stereotype.Component;
 
@@ -25,13 +27,9 @@ import java.util.stream.Collectors;
 import static java.util.stream.Collectors.toList;
 
 @Component
+@RequiredArgsConstructor
 public class VotingSubjectEnricher {
-  private static MessageSourceAccessor messageSourceAccessor;
-
-
-  public void init(MessageSourceAccessor messageSourceAccessor) {
-    VotingSubjectEnricher.messageSourceAccessor = messageSourceAccessor;
-  }
+  private final ObjectProvider<MessageSourceAccessor> messageSourceAccessor;
 
   @PreUpdate
   public void preUpdate(VotingSubject votingSubject) {
@@ -45,10 +43,10 @@ public class VotingSubjectEnricher {
   @PostLoad
   public void enhance(VotingSubject votingSubject) {
     votingSubject.setNumberOfVotes(votingSubject.getVotes().size());
-    votingSubject.setSubject(messageSourceAccessor.getMessage(votingSubject.getSubjectKey()));
+    votingSubject.setSubject(messageSourceAccessor.getObject().getMessage(votingSubject.getSubjectKey()));
     String descriptionKey = votingSubject.getDescriptionKey();
     if (!Strings.isNullOrEmpty(descriptionKey)) {
-      votingSubject.setDescription(messageSourceAccessor.getMessage(votingSubject.getDescriptionKey()));
+      votingSubject.setDescription(messageSourceAccessor.getObject().getMessage(votingSubject.getDescriptionKey()));
     }
   }
 
