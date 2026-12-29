@@ -133,23 +133,6 @@ public class UsersController {
     return Map.of("steamUrl", steamUrl);
   }
 
-  @Operation(summary = "Build a password reset link via Steam.")
-  @PostMapping(path = "/buildSteamPasswordResetUrl", produces = APPLICATION_JSON_VALUE)
-  public Map<String, Serializable> buildSteamPasswordResetUrl() {
-    String steamUrl = userService.buildSteamPasswordResetUrl();
-    return Map.of("steamUrl", steamUrl);
-  }
-
-  @Operation(summary = "Sends a password reset request to the username OR email linked by this account.")
-  @GetMapping(path = "/requestPasswordResetViaSteam", produces = APPLICATION_JSON_VALUE)
-  public void requestPasswordResetViaSteam(HttpServletRequest request,
-                                           HttpServletResponse response) {
-    steamService.validateSteamRedirect(request);
-    String steamId = steamService.parseSteamIdFromLoginRedirect(request);
-    CallbackResult result = userService.requestPasswordResetViaSteam(steamId);
-    redirectCallbackResult(response, result);
-  }
-
   @Operation(summary = "Processes the Steam redirect and creates the steam link in the user account.")
   @GetMapping(path = "/linkToSteam", produces = APPLICATION_JSON_VALUE)
   public void linkToSteam(HttpServletRequest request,

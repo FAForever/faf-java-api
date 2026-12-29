@@ -33,7 +33,6 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 import static com.faforever.api.error.ErrorCode.TOKEN_INVALID;
-import static com.faforever.api.error.ErrorCode.UNKNOWN_STEAM_ID;
 import static com.github.nocatch.NoCatch.noCatch;
 
 @Service
@@ -315,25 +314,6 @@ public class UserService {
     userPasswordResetDoneCounter.increment();
   }
 
-  CallbackResult requestPasswordResetViaSteam(String steamId) {
-    log.debug("Preparing password reset request for Steam ID: {}", steamId);
-
-    return accountLinkRepository.findOneByServiceIdAndServiceType(steamId, LinkedServiceType.STEAM)
-      .map(AccountLink::getUser)
-      .map(steamUser -> {
-          String token = fafTokenService.createToken(
-            FafTokenType.PASSWORD_RESET,
-            Duration.ofSeconds(properties.getPasswordReset().getLinkExpirationSeconds()),
-            Map.of(UserService.KEY_USER_ID, String.valueOf(steamUser.getId()))
-          );
-
-          String callbackUrl = String.format(properties.getPasswordReset().getPasswordResetUrlFormat(), steamUser.getLogin(), token);
-          return new CallbackResult(callbackUrl, List.of());
-        }
-      )
-      .orElseThrow(() -> ApiException.of(UNKNOWN_STEAM_ID, steamId));
-  }
-
   private void setPassword(User user, String password) {
     log.debug("Updating FAF password for user: {}", user.getLogin());
     user.setPassword(passwordEncoder.encode(password));
@@ -368,11 +348,6 @@ public class UserService {
 
     userSteamLinkRequestedCounter.increment();
     return steamService.buildLoginUrl(String.format(properties.getSteam().getLinkToSteamRedirectUrlFormat(), token));
-  }
-
-  public String buildSteamPasswordResetUrl() {
-    userPasswordResetRequestCounter.increment();
-    return steamService.buildLoginUrl(properties.getSteam().getSteamPasswordResetRedirectUrlFormat());
   }
 
   public CallbackResult linkToSteam(String token, String steamId) {

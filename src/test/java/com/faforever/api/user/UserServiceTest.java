@@ -429,15 +429,6 @@ public class UserServiceTest {
   }
 
   @Test
-  public void buildSteamPasswordResetUrl() {
-    when(steamService.buildLoginUrl(any())).thenReturn(STEAM_LOGIN_URL);
-
-    String url = instance.buildSteamPasswordResetUrl();
-
-    assertThat(url, is(STEAM_LOGIN_URL));
-  }
-
-  @Test
   public void buildSteamLinkUrlAlreadyLinked() {
     User user = validUser;
 
