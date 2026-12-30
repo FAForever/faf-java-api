@@ -83,9 +83,9 @@ faf-api:
   replay:
     download-url-format: ${REPLAY_DOWNLOAD_URL_FORMAT:https://replay.{domain}/%s}
   steam:
-    realm: ${STEAM_REALM:https://api.${FAF_DOMAIN}}
+    realm: ${STEAM_REALM:https://api.{domain}}
     api-key: ${STEAM_API_KEY}
-    link-to-steam-redirect-url-format: ${STEAM_LINK_REDIRECT_URL_FORMAT:https://api.${FAF_DOMAIN}/users/linkToSteam?token=%s}
+    link-to-steam-redirect-url-format: ${STEAM_LINK_REDIRECT_URL_FORMAT:https://api.{domain}/users/linkToSteam?token=%s}
     steam-password-reset-redirect-url-format: ${STEAM_PASSWORD_RESET_REDIRECT_URL_FORMAT:https://api.${FAF_DOMAIN}/users/requestPasswordResetViaSteam}
   tutorial:
     thumbnail-url-format: ${TUTORIAL_THUMBNAIL_URL_FORMAT:https://content.{domain}/faf/tutorials/thumbs/%s}

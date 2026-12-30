@@ -31,14 +31,31 @@ public class SteamService {
   private final FafApiProperties properties;
   private final AccountLinkRepository accountLinkRepository;
 
-  String buildLoginUrl(String redirectUrl) {
+  // The website calls the main API server-to-server. Its callback identifies
+  // the browser region even when the API request came through another gateway.
+  private String linkDomain(String callbackUrl) {
+    for (String region : properties.getRegions()) {
+      String domain = region + "." + properties.getDomain();
+      if (callbackUrl.startsWith("https://www." + domain + "/")
+          || callbackUrl.startsWith("https://clans." + domain + "/")
+          || callbackUrl.startsWith("https://" + domain + "/")) {
+        return domain;
+      }
+    }
+    return properties.getDomain();
+  }
+
+  String buildLoginUrl(String redirectUrl, String callbackUrl) {
+    String domain = linkDomain(callbackUrl);
+    String realm = properties.getSteam().getRealm().replace("{domain}", domain);
+    redirectUrl = redirectUrl.replace("{domain}", domain);
     log.debug("Building steam login url for redirect url: {}", redirectUrl);
 
     return UriComponentsBuilder.fromUriString(properties.getSteam().getLoginUrlFormat())
       .queryParam("openid.ns", "http://specs.openid.net/auth/2.0")
       .queryParam("openid.mode", "checkid_setup")
       .queryParam("openid.return_to", redirectUrl)
-      .queryParam("openid.realm", properties.getSteam().getRealm())
+      .queryParam("openid.realm", realm)
       .queryParam("openid.identity", "http://specs.openid.net/auth/2.0/identifier_select")
       .queryParam("openid.claimed_id", "http://specs.openid.net/auth/2.0/identifier_select")
       .toUriString();

@@ -280,14 +280,14 @@ public class UsersControllerTest extends AbstractIntegrationTest {
 
   @Test
   public void buildSteamLinkUrl() throws Exception {
-    when(steamService.buildLoginUrl(any())).thenReturn("steamUrl");
+    when(steamService.buildLoginUrl(any(), any())).thenReturn("steamUrl");
 
     mockMvc.perform(
       post("/users/buildSteamLinkUrl?callbackUrl=foo")
         .with(getOAuthTokenForUserId(USERID_USER, OAuthScope._WRITE_ACCOUNT_DATA)))
       .andExpect(status().isOk());
 
-    verify(steamService, times(1)).buildLoginUrl(anyString());
+    verify(steamService, times(1)).buildLoginUrl(anyString(), anyString());
   }
 
   @Test

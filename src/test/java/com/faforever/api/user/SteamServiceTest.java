@@ -5,13 +5,19 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
+import com.faforever.api.config.FafApiProperties;
 import com.faforever.api.data.domain.AccountLink;
 import com.faforever.api.data.domain.LinkedServiceType;
 import com.faforever.api.data.domain.User;
 import com.faforever.api.error.ApiException;
 import com.faforever.api.error.ErrorCode;
 import jakarta.servlet.http.HttpServletRequest;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -32,6 +38,29 @@ class SteamServiceTest {
   private HttpServletRequest requestMock;
   @InjectMocks
   private SteamService beanUnderTest;
+
+  @ParameterizedTest
+  @CsvSource({
+    "www.ru.faforever.xyz, ru.faforever.xyz",
+    "clans.eu.faforever.xyz, eu.faforever.xyz",
+    "ru.faforever.xyz, ru.faforever.xyz",
+    "www.faforever.xyz, faforever.xyz",
+    "www.ru.faforever.xyz.example.org, faforever.xyz",
+    "www.unknown.faforever.xyz, faforever.xyz"
+  })
+  void steamLinkUsesConfiguredRegion(String host, String domain) {
+    FafApiProperties properties = new FafApiProperties();
+    properties.setDomain("faforever.xyz");
+    properties.setRegions(List.of("ru", "eu"));
+    properties.getSteam().setRealm("https://api.{domain}");
+    SteamService service = new SteamService(properties, accountLinkRepositoryMock);
+
+    String url = service.buildLoginUrl("https://api.{domain}/users/linkToSteam?token=abc",
+        "https://" + host + "/account/link?done");
+    String query = URLDecoder.decode(url, StandardCharsets.UTF_8);
+    assertTrue(query.contains("openid.realm=https://api." + domain + "&"));
+    assertTrue(query.contains("openid.return_to=https://api." + domain + "/users/linkToSteam?token=abc&"));
+  }
 
   @Test
   void testHandleInvalidOpenIdRedirect() {

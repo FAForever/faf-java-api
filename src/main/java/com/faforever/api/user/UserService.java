@@ -347,7 +347,8 @@ public class UserService {
     );
 
     userSteamLinkRequestedCounter.increment();
-    return steamService.buildLoginUrl(String.format(properties.getSteam().getLinkToSteamRedirectUrlFormat(), token));
+    String redirectUrl = String.format(properties.getSteam().getLinkToSteamRedirectUrlFormat(), token);
+    return steamService.buildLoginUrl(redirectUrl, callbackUrl);
   }
 
   public CallbackResult linkToSteam(String token, String steamId) {

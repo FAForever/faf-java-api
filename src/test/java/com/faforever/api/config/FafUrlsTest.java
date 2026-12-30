@@ -51,6 +51,9 @@ class FafUrlsTest {
   void urlsAreOnTheDomainOfTheRequest() {
     contextRunner.run(context -> {
       FafUrls instance = context.getBean(FafUrls.class);
+      FafApiProperties.Steam steam = context.getBean(FafApiProperties.class).getSteam();
+      assertThat(steam.getRealm(), is("https://api.{domain}"));
+      assertThat(steam.getLinkToSteamRedirectUrlFormat(), is("https://api.{domain}/users/linkToSteam?token=%s"));
 
       assertThat(instance.getMapDownloadUrl("a.zip"), is("https://content.ru.faforever.com/maps/a.zip"));
       assertThat(instance.getSmallMapPreviewUrl("a.png"), is("https://content.ru.faforever.com/maps/previews/small/a.png"));
