@@ -76,9 +76,9 @@
 | REPLAY_DOWNLOAD_URL_FORMAT | `https://replay.{domain}/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/replays/%s` |
 | REPOSITORIES_DIRECTORY | `/repositories` |  | `build/cache/repos` |
 | STEAM_API_KEY |  |  | `banana` |
-| STEAM_LINK_REDIRECT_URL_FORMAT | `https://api.${FAF_DOMAIN}/users/linkToSteam?token=%s` | `FAF_DOMAIN` | `http://localhost:8010/users/linkToSteam?token=%s` |
+| STEAM_LINK_REDIRECT_URL_FORMAT | `https://api.{domain}/users/linkToSteam?token=%s` | `FAF_DOMAIN` | `http://localhost:8010/users/linkToSteam?token=%s` |
 | STEAM_PASSWORD_RESET_REDIRECT_URL_FORMAT | `https://api.${FAF_DOMAIN}/users/requestPasswordResetViaSteam` | `FAF_DOMAIN` | `http://localhost:8010/users/requestPasswordResetViaSteam` |
-| STEAM_REALM | `https://api.${FAF_DOMAIN}` | `FAF_DOMAIN` | `http://localhost` |
+| STEAM_REALM | `https://api.{domain}` | `FAF_DOMAIN` | `http://localhost` |
 | TESTING_EXE_UPLOAD_KEY |  |  | `banana` |
 | TUTORIAL_THUMBNAIL_URL_FORMAT | `https://content.{domain}/faf/tutorials/thumbs/%s` | `FAF_DOMAIN` | `https://content.test.faforever.com/faf/tutorials/thumbs/%s` |
 

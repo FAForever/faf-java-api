@@ -403,14 +403,14 @@ public class UserServiceTest {
   @Test
   @SuppressWarnings("unchecked")
   public void buildSteamLinkUrl() {
-    when(steamService.buildLoginUrl(any())).thenReturn(STEAM_LOGIN_URL);
+    when(steamService.buildLoginUrl(any(), any())).thenReturn(STEAM_LOGIN_URL);
     when(fafTokenService.createToken(any(), any(), any())).thenReturn(TOKEN_VALUE);
 
     User user = validUser;
     String url = instance.buildSteamLinkUrl(user, TEST_CALLBACK_URL);
 
     ArgumentCaptor<String> loginUrlCaptor = ArgumentCaptor.forClass(String.class);
-    verify(steamService).buildLoginUrl(loginUrlCaptor.capture());
+    verify(steamService).buildLoginUrl(loginUrlCaptor.capture(), eq(TEST_CALLBACK_URL));
 
     ArgumentCaptor<Map<String, String>> attributesCaptor = ArgumentCaptor.forClass(Map.class);
 
